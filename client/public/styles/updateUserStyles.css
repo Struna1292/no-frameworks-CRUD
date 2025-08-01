@@ -1,0 +1,132 @@
+/* Reset i podstawy */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f2f4f8;
+  color: #333;
+}
+
+/* Górna nawigacja */
+a {
+  display: inline-block;
+  margin: 20px;
+  text-decoration: none;
+  font-weight: bold;
+  color: #1d3557;
+}
+
+#logout-button {
+  float: right;
+  margin: 20px;
+  background-color: #e63946;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s ease-in-out;
+}
+
+#logout-button:hover {
+  background-color: #d62828;
+}
+
+/* Główna zawartość */
+#protected-content {
+  max-width: 600px;
+  background-color: #fff;
+  margin: 100px auto;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Nagłówek */
+h1 {
+  text-align: center;
+  color: #1d3557;
+  margin-bottom: 24px;
+}
+
+/* Komunikaty */
+#error-messages {
+  color: #e63946;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+#success-messages {
+  color: #2a9d8f;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+/* Formularz */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+form label {
+  display: flex;
+  flex-direction: column;
+  font-weight: bold;
+  color: #444;
+}
+
+form input[type="text"] {
+  margin-top: 6px;
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  transition: border-color 0.2s;
+}
+
+form input[type="text"]:focus {
+  border-color: #457b9d;
+  outline: none;
+}
+
+/* Przycisk submit */
+form button[type="submit"] {
+  margin-top: 10px;
+  padding: 12px;
+  background-color: #457b9d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+form button[type="submit"]:hover {
+  background-color: #1d3557;
+}
+
+/* Responsywność */
+@media (max-width: 600px) {
+  #protected-content {
+    margin: 40px 20px;
+    padding: 20px;
+  }
+
+  #logout-button {
+    float: none;
+    display: block;
+    width: 90%;
+    margin: 10px auto;
+  }
+
+  a {
+    display: block;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+}

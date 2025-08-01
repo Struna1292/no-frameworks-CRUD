@@ -1,0 +1,106 @@
+body {
+font-family: Arial, sans-serif;
+background-color: #f5f7fa;
+margin: 0;
+padding: 0;
+color: #333;
+}
+
+#logout-button {
+position: absolute;
+top: 20px;
+right: 20px;
+background-color: #e63946;
+color: white;
+border: none;
+padding: 10px 16px;
+border-radius: 8px;
+cursor: pointer;
+font-weight: bold;
+transition: background-color 0.2s ease-in-out;
+}
+
+#logout-button:hover {
+background-color: #d62828;
+}
+
+#protected-content {
+max-width: 900px;
+margin: 80px auto 40px;
+padding: 20px;
+background-color: white;
+border-radius: 12px;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+text-align: center;
+margin-bottom: 24px;
+font-size: 28px;
+color: #1d3557;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+font-size: 16px;
+}
+
+th, td {
+text-align: left;
+padding: 12px 16px;
+border-bottom: 1px solid #ddd;
+}
+
+th {
+background-color: #457b9d;
+color: white;
+}
+
+tr:nth-child(even) {
+background-color: #f1f1f1;
+}
+
+a {
+color: #1d3557;
+text-decoration: none;
+font-weight: bold;
+}
+
+a:hover {
+text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+#protected-content {
+    margin: 20px;
+    padding: 16px;
+}
+
+table, thead, tbody, th, td, tr {
+    display: block;
+}
+
+tr {
+    margin-bottom: 12px;
+}
+
+td {
+    padding-left: 50%;
+    position: relative;
+}
+
+td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    width: 45%;
+    padding-left: 10px;
+    font-weight: bold;
+    color: #555;
+}
+
+th {
+    display: none;
+}
+}

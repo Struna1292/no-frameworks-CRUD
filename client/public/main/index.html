@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <script>
+        async function redirect() {
+            const token = localStorage.getItem('token');
+            
+            if (!token) {
+                window.location.href = "/login";
+            }
+            else {
+                try {
+                    const resp = await fetch("/verifyDecodeJWT", {
+                        headers:{"Authorization": `Bearer ${token}`}
+                    });
+                    console.log(resp.status);
+                    if (resp.status >= 400 && resp.status <= 599) {
+                        localStorage.removeItem('token');
+                        window.location.href = "/login";
+                    }
+                    else {
+                        const respObj = await resp.json();
+                        console.log(respObj);
+
+                        if (respObj.accountType === "user") {
+                            window.location.href = "/userPage";
+                        }
+                        else if (respObj.accountType === "admin") {
+                            window.location.href = "/adminPage";
+                        }
+                    }
+                }
+                catch (error) {
+                    window.location.href = "/login";
+                }
+            }
+        }
+        
+        redirect();
+    </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="userPage.css">
+    <title>User Page</title>
+</head>
+<body>
+    <button id="logout-button" onclick="logout()">Logout</button>
+    <div id="protected-content"></div>
+    <script>
+        async function loadProtectedContent() {
+            const token = localStorage.getItem('token');
+            
+            if (!token) {
+                window.location.href = "/login";
+            }
+            else {
+                try {
+                    const resp = await fetch("/userPage/protected", {
+                        headers:{"Authorization": `Bearer ${token}`}
+                    });
+
+                    if (resp.status >= 400 && resp.status <= 599) {
+                        localStorage.removeItem('token');
+                        window.location.href = "/login";
+                    }
+                    else {
+                        const respHTML = await resp.text();
+                        document.getElementById("protected-content").innerHTML = respHTML;
+
+                        const updateForm = document.getElementById("updateForm");
+
+                        if (updateForm) {
+                            updateForm.addEventListener("submit", async function(event) {
+                                event.preventDefault();
+
+                                document.getElementById("success-messages").innerHTML = "";
+                                document.getElementById("error-messages").innerHTML = "";
+
+                                const formData = new FormData(this);
+                                const jsonData = {};
+                                for (const [key, value] of formData.entries()) {
+                                    jsonData[key] = value;
+                                }
+                                const token = localStorage.getItem("token");
+
+                                try {
+                                    const resp = await fetch("/updateUser", {
+                                        method: "POST",
+                                        headers: {
+                                            "Content-Type": "application/json",
+                                            "Authorization": `Bearer ${token}`
+                                        },
+                                        body: JSON.stringify(jsonData)
+                                    });
+
+                                    const data = await resp.json();
+
+                                    if (resp.ok) {
+                                        document.getElementById("success-messages").innerHTML = data.messages[0];
+                                    }
+                                    else {
+                                        let text = "";
+                                        for (const message of data.messages) {
+                                            text += `<p>${message}</p>`;
+                                        }
+                                        document.getElementById("error-messages").innerHTML = text;
+                                    }
+                                }
+                                catch (error) {
+                                    console.log(`Error while trying to update user: ${error}`);
+                                    document.getElementById("error-messages").innerText = "Connection error!";
+                                }
+                            });
+                        }
+                    }
+                }
+                catch (error) {
+                    window.location.href = "/login";
+                }
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            window.location.href = "/login";
+        }
+
+        async function deleteUser(id) {
+            try {
+                console.log("usuwam");
+                const token = localStorage.getItem("token");
+
+                const resp = await fetch(`/deleteUser/${id}`, {
+                    method: "DELETE",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                });
+
+                if (resp.ok) {
+                    document.getElementById("success-messages").innerText = "Successfully deleted user!";
+                    logout();
+                }
+                else {
+                    document.getElementById("error-messages").innerText = "Error! Cant delete user!";
+                }
+            }
+            catch (error) {
+                document.getElementById("error-messages").innerText = "Error! Cant delete user!";
+            }
+        }
+        
+        loadProtectedContent();
+    </script>
+</body>
+</html>

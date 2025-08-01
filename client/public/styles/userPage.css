@@ -1,0 +1,117 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f3f4f6;
+    padding: 20px;
+}
+
+#protected-content {
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 15px;
+    font-weight: bold;
+    color: #444;
+}
+
+input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-top: 5px;
+    width: 100%;
+}
+
+/* Ukryj pole z tokenem */
+input[name="token"] {
+    display: none;
+}
+
+button[type="submit"] {
+    padding: 12px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.deleteButton {
+    padding: 12px;
+    background-color: red;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+    background-color: red;
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+    background-color: #1e40af;
+}
+
+#logout-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+#logout-button:hover {
+    background-color: #b91c1c;
+}
+
+/* Success and error messages */
+#error-messages,
+#success-messages {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  padding: 0.8rem;
+  border-radius: 8px;
+}
+
+/* Hide them when empty */
+#error-messages:empty,
+#success-messages:empty {
+  display: none;
+}
+
+#error-messages {
+  background-color: #ffe5e5;
+  color: #d10000;
+  border: 1px solid #d10000;
+}
+
+#success-messages {
+  background-color: #e6f4ea;
+  color: #1c7c3b;
+  border: 1px solid #1c7c3b;
+}
